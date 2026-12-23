@@ -213,6 +213,7 @@ test('typing reaches the new shell after a paired desktop reopens on a replaced 
           message: 'typing after the rebind never ran in the new shell'
         })
         .toContain('AFTER_REBOOT')
+      console.log(`PROBE ${await describeInputDelivery(client.app, client.page, command)}`)
     } catch (error) {
       const delivery = await describeInputDelivery(client.app, client.page, command)
       throw new Error(`${delivery}\n\n${String(error)}`, { cause: error })
